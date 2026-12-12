@@ -1,0 +1,81 @@
+/* ---------- 1. Module colours: one different colour each ---------- */
+:root, [data-theme] {
+  --cat-practice: #7dd3a8 !important;   /* green  */
+  --cat-web: #e99ac4 !important;        /* pink   */
+  --cat-osint: #7cc4e8 !important;      /* blue   */
+  --cat-crypto: #bfa0ee !important;     /* purple */
+  --cat-forensics: #ee9a9f !important;  /* red    */
+  --cat-terminal: #9aa5f0 !important;   /* indigo */
+}
+
+/* ---------- 2. Page background: soft glows only, no lines ---------- */
+body {
+  background-image:
+    radial-gradient(ellipse at 80% 15%, rgba(168, 85, 247, .22), transparent 55%),
+    radial-gradient(ellipse at 5% 55%, rgba(244, 114, 182, .12), transparent 50%),
+    radial-gradient(ellipse at 70% 95%, rgba(56, 189, 248, .10), transparent 50%) !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+}
+
+/* ---------- 3. Front page ---------- */
+.hero-grid.hero-single { display: grid !important; grid-template-columns: 1.2fr 1fr !important; gap: 24px; align-items: center; max-width: 1240px; }
+.hero-title { text-transform: uppercase; text-shadow: 0 0 18px rgba(168, 85, 247, .45); }
+.v-stat { display: block; width: 64px; margin: 0 auto 6px; mix-blend-mode: lighten; }
+.stat-card { transition: transform .25s, box-shadow .25s; }
+.stat-card:hover { transform: translateY(-6px); box-shadow: 0 10px 28px rgba(168, 85, 247, .28); }
+
+/* ---------- 4. Module cards ---------- */
+.v-card { overflow: hidden; }
+.v-card .room-icon { display: none; }
+.v-art { position: relative; overflow: hidden; margin-bottom: 16px; border: 1px solid var(--room-color); border-radius: 14px; }
+.v-art img { display: block; width: 100%; filter: saturate(.75); transition: transform .4s; }
+.v-card:hover .v-art img { transform: scale(1.08); }
+.v-art::after { content: ""; position: absolute; left: 0; right: 0; top: -45%; height: 40%; opacity: .25;
+  background: linear-gradient(transparent, var(--room-color), transparent); animation: scan 3.5s linear infinite; }
+
+/* ---------- 5. Module map ---------- */
+.v-has .roadmap-pad-face { width: 92px; height: 92px; overflow: hidden; border: 3px solid var(--node-color); border-radius: 50%; box-shadow: 0 0 16px var(--node-color); }
+.v-node { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 25% center; }
+.v-has .roadmap-node-icon { display: none; }
+.v-has .roadmap-platform { position: relative; animation: float 3.5s ease-in-out infinite; }
+.v-topic { position: absolute; right: -14px; bottom: -10px; z-index: 5; display: grid; place-items: center; width: 40px; height: 40px;
+  color: var(--node-color); background: #15101f; border: 2px solid var(--node-color); border-radius: 50%; }
+.v-topic svg { width: 22px; height: 22px; }
+
+/* ---------- 6. Profile picture ---------- */
+#profAvatar { overflow: hidden; background: #15101f !important; border: 3px solid #c4a7ff !important; box-shadow: none !important; }
+#profAvatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Animations and small screens ---------- */
+@keyframes float { 50% { transform: translateY(-8px); } }
+@keyframes scan { to { top: 110%; } }
+@media (max-width: 850px) { .hero-grid.hero-single { grid-template-columns: 1fr !important; } }
+@media (prefers-reduced-motion: reduce) { .v-art::after, .v-has .roadmap-platform { animation: none !important; } }
+
+/* ---------- 7. Front page: terminal window, logo, less mascot ---------- */
+/* Hero picture: smaller and soft, so it supports the title instead of taking over */
+.v-hero { width: 100%; justify-self: center; opacity: .85; filter: saturate(.7); mix-blend-mode: lighten;
+  -webkit-mask-image: radial-gradient(closest-side, #000 65%, transparent);
+  mask-image: radial-gradient(closest-side, #000 65%, transparent); }
+.hero-title { font-size: clamp(2.2rem, 4.5vw, 3.6rem) !important; }
+#kurumiHeroCard { display: none; }
+.brand-icon { width: 44px !important; height: 44px !important; border: 0 !important; border-radius: 12px !important; overflow: hidden; }
+.v-logo { display: block; width: 100%; height: 100%; }
+
+/* ---------- 8. Flag result pop-up with Kuromi (used by js/popup.js) ---------- */
+.flag-pop { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: rgba(8, 5, 14, .8); }
+.flag-box { --tone: #7dd3a8; position: relative; width: min(420px, 90vw); margin-top: 60px; padding: 84px 28px 26px; text-align: center; color: #faf7ff;
+  background: linear-gradient(160deg, #2a1c42, #151020 65%); border: 1px solid var(--tone); border-radius: 26px;
+  box-shadow: 0 0 40px -8px var(--tone); animation: pop .4s cubic-bezier(.2, 1.5, .4, 1); }
+.flag-box.error { --tone: #e99ac4; }
+.flag-face { position: absolute; top: -70px; left: 50%; width: 140px; height: 140px; margin-left: -70px; object-fit: cover;
+  border: 4px solid var(--tone); border-radius: 50%; background: #cdb9ee; }
+.flag-box h3 { margin: 0 0 8px; font-size: 1.6rem; color: var(--tone); }
+.flag-box p { margin: 0; color: #d9d2ea; }
+.flag-box button { width: 100%; margin-top: 22px; padding: 12px; border: 0; border-radius: 14px; background: var(--tone); color: #15101f; font-weight: 700; cursor: pointer; }
+.flag-pop i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 3px; animation: fall 2.2s ease-in forwards; }
+@keyframes pop { from { transform: scale(.6) translateY(40px); opacity: 0; } }
+@keyframes fall { to { transform: translateY(105vh) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .flag-box { animation: none; } .flag-pop i { display: none; } }
+
